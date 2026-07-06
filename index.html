@@ -2,63 +2,112 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
-<title>你完了！</title>
+<title>:(</title>
 <style>
-html,body{
- margin:0;padding:0;height:100%;overflow:hidden;
- background:#000;font-family:"Microsoft YaHei",sans-serif;
-}
-.overlay{
- position:fixed;inset:0;
- background:rgba(255,0,0,.85);
- z-index:99999;
- display:flex;justify-content:center;align-items:center;
-}
-.box{
- text-align:center;color:#fff;
- animation:shake .3s infinite alternate;
-}
-.box h1{font-size:42px;margin-bottom:20px;}
-.box p{font-size:20px;}
-@keyframes shake{
- from{transform:translate(-2px,-2px)}
- to{transform:translate(2px,2px)}
-}
+    html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #0078D7; /* Windows 蓝屏蓝 */
+        color: white;
+        font-family: "Lucida Console", "Courier New", monospace;
+        overflow: hidden;
+        cursor: none; /* 隐藏鼠标，增加真实感 */
+    }
+    .container {
+        padding: 80px 60px;
+        font-size: 20px;
+        line-height: 1.6;
+    }
+    h1 {
+        font-size: 120px;
+        margin-bottom: 20px;
+        font-weight: normal;
+    }
+    .emoji {
+        font-size: 50px;
+    }
+    .footer {
+        position: absolute;
+        bottom: 60px;
+        left: 60px;
+        font-size: 18px;
+    }
+    .progress {
+        display: inline-block;
+        width: 30px;
+        height: 30px;
+        border: 4px solid white;
+        border-top-color: transparent;
+        animation: spin 1s linear infinite;
+        vertical-align: middle;
+        margin-right: 10px;
+    }
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
 </style>
 </head>
-<body>
+<body onclick="exit()" onkeydown="exit()">
 
-<div class="overlay">
- <div class="box">
-  <h1>😈 你关不掉的！</h1>
-  <p>狂点确定吧～<br>不点到你放弃算我输！</p>
- </div>
+<div class="container">
+    <h1>:(</h1>
+    <p>你的电脑遇到问题，需要重新启动。</p>
+    <p>我们只收集某些错误信息，然后为你重新启动。</p>
+    
+    <div style="margin: 40px 0;">
+        <div class="progress"></div>
+        <span id="percent">0</span>% 已完成
+    </div>
+
+    <p>如需了解更多信息，请稍后访问：<br>
+    https://yl-123456-yl.github.io/prank/</p>
+
+    <div class="footer">
+        <span class="emoji">🤣</span> <strong>愚人节快乐！这只是个玩笑，没真死机！</strong>
+    </div>
 </div>
 
 <script>
-// 无限alert循环（点确定瞬间再弹）
-function loopAlert(){
- while(true){
-  alert("想关？没门！😏\n继续点吧～");
- }
-}
+    // 进度条动画
+    let p = 0;
+    const el = document.getElementById('percent');
+    const timer = setInterval(() => {
+        if (p < 100) {
+            p++;
+            el.innerText = p;
+        } else {
+            clearInterval(timer);
+        }
+    }, 80);
 
-// 用 beforeunload 拦关标签页
-window.onbeforeunload = ()=>"别想跑！点取消继续受虐！";
+    // 退出函数（按任意键或点击都触发）
+    function exit() {
+        document.body.innerHTML = `
+            <div style="
+                display:flex; 
+                justify-content:center; 
+                align-items:center; 
+                height:100vh; 
+                background:#000; 
+                color:#0f0; 
+                font-family:monospace; 
+                font-size:24px;
+                text-align:center;
+            ">
+                <div>
+                    <h1>系统已恢复 😂</h1>
+                    <p>哈哈哈！被整蛊了吧！</p>
+                    <p>快去整下一个朋友！</p>
+                </div>
+            </div>
+        `;
+    }
 
-// 拦键盘
-document.onkeydown = e=>{
- if(e.key==="Escape"||e.key==="F5"||e.ctrlKey&&e.key==="w"){
-  e.preventDefault();return false;
- }
-};
-
-// 拦右键
-document.oncontextmenu = ()=>false;
-
-// 启动
-setTimeout(loopAlert,500);
+    // 防止右键
+    document.oncontextmenu = () => false;
 </script>
+
 </body>
 </html>
